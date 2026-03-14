@@ -70,30 +70,24 @@ export function KanbanBoard() {
   };
 
   return (
-    <div 
-      className="flex gap-4 overflow-x-auto pb-4 px-1"
-      onDragEnd={handleDragEnd}
-    >
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4" onDragEnd={handleDragEnd}>
       {columns.map((column) => (
-        <div
+        <KanbanColumn
           key={column.status}
+          title={column.title}
+          status={column.status}
+          tasks={getTasksByStatus(column.status)}
+          onAddTask={handleAddTask}
+          onEditTask={handleEditTask}
+          onDeleteTask={deleteTask}
+          onDragStart={handleDragStart}
+          onDragOver={handleDragOver}
+          onDrop={handleDrop}
+          isDropTarget={dropTarget === column.status}
           onDragEnter={() => handleDragEnter(column.status)}
-        >
-          <KanbanColumn
-            title={column.title}
-            status={column.status}
-            tasks={getTasksByStatus(column.status)}
-            onAddTask={handleAddTask}
-            onEditTask={handleEditTask}
-            onDeleteTask={deleteTask}
-            onDragStart={handleDragStart}
-            onDragOver={handleDragOver}
-            onDrop={handleDrop}
-            isDropTarget={dropTarget === column.status}
-          />
-        </div>
+        />
       ))}
-      
+
       <TaskDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}

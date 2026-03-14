@@ -52,69 +52,9 @@ export function TaskProvider({ children }: { children: ReactNode }) {
       if (storedTasks) {
         setTasks(JSON.parse(storedTasks));
       } else {
-        // Initialize with sample tasks for new users
-        const sampleTasks: Task[] = [
-          {
-            id: crypto.randomUUID(),
-            title: "Design System Setup",
-            description: "Create a comprehensive design system with color tokens and components",
-            status: "done",
-            priority: "high",
-            createdAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
-            completedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
-            userId: user.id,
-          },
-          {
-            id: crypto.randomUUID(),
-            title: "User Authentication",
-            description: "Implement secure login and registration flow",
-            status: "done",
-            priority: "high",
-            createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
-            completedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-            userId: user.id,
-          },
-          {
-            id: crypto.randomUUID(),
-            title: "API Integration",
-            description: "Connect frontend with backend REST APIs",
-            status: "in-progress",
-            priority: "high",
-            createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-            userId: user.id,
-          },
-          {
-            id: crypto.randomUUID(),
-            title: "Unit Testing",
-            description: "Write comprehensive unit tests for all components",
-            status: "review",
-            priority: "medium",
-            createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-            userId: user.id,
-          },
-          {
-            id: crypto.randomUUID(),
-            title: "Performance Optimization",
-            description: "Optimize bundle size and improve loading times",
-            status: "todo",
-            priority: "medium",
-            dueDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
-            createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-            userId: user.id,
-          },
-          {
-            id: crypto.randomUUID(),
-            title: "Documentation",
-            description: "Create user documentation and API docs",
-            status: "todo",
-            priority: "low",
-            dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-            createdAt: new Date().toISOString(),
-            userId: user.id,
-          },
-        ];
-        setTasks(sampleTasks);
-        localStorage.setItem(`taskflow_tasks_${user.id}`, JSON.stringify(sampleTasks));
+        // Initialize with empty tasks for new users
+        setTasks([]);
+        localStorage.setItem(`taskflow_tasks_${user.id}`, JSON.stringify([]));
       }
     } else {
       setTasks([]);

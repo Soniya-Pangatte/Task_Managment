@@ -17,6 +17,7 @@ interface KanbanColumnProps {
   onDragStart: (e: React.DragEvent, task: Task) => void;
   onDragOver: (e: React.DragEvent) => void;
   onDrop: (e: React.DragEvent, status: TaskStatus) => void;
+  onDragEnter: (status: TaskStatus) => void;
   isDropTarget: boolean;
 }
 
@@ -42,11 +43,10 @@ export function KanbanColumn({
   return (
     <div
       className={cn(
-        "flex flex-col bg-muted/30 rounded-xl p-4 min-w-[280px] max-w-[320px] flex-1 transition-all duration-200",
+        "flex flex-col bg-muted/30 rounded-xl p-4 flex-1 transition-all duration-200",
         isDropTarget && "ring-2 ring-primary ring-offset-2 ring-offset-background"
       )}
-      onDragOver={onDragOver}
-      onDrop={(e) => onDrop(e, status)}
+      onDragOver={onDragOver}      onDragEnter={() => onDragEnter(status)}      onDrop={(e) => onDrop(e, status)}
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">

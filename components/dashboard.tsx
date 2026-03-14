@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Header } from "./layout/header";
 import { Sidebar } from "./layout/sidebar";
 import { MobileNav } from "./layout/mobile-nav";
@@ -25,6 +25,24 @@ export function Dashboard() {
     addTask(taskData);
   };
 
+  useEffect(() => {
+    const listener = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      if (customEvent?.detail === "profile") {
+        setCurrentView("profile");
+      }
+      if (customEvent?.detail === "board") {
+        setCurrentView("board");
+      }
+      if (customEvent?.detail === "analytics") {
+        setCurrentView("analytics");
+      }
+    };
+
+    window.addEventListener("taskflow:navigate", listener as EventListener);
+    return () => window.removeEventListener("taskflow:navigate", listener as EventListener);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -35,24 +53,24 @@ export function Dashboard() {
         <main className="flex-1 p-4 md:p-6 pb-20 md:pb-6 overflow-x-hidden">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">
-                {currentView === "board" 
-                  ? "Task Board" 
-                  : currentView === "analytics" 
-                  ? "Analytics" 
-                  : currentView === "admin"
-                  ? "Admin Panel"
-                  : "Profile"}
-              </h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                {currentView === "board"
-                  ? "Manage and organize your tasks"
-                  : currentView === "analytics"
-                  ? "Track your productivity and progress"
-                  : currentView === "admin"
-                  ? "Monitor all users and their progress"
-                  : "Manage your account settings"}
-              </p>
+              {currentView !== "profile" && (
+                <>
+                  <h1 className="text-2xl font-bold text-foreground">
+                    {currentView === "board" 
+                      ? "Task Board" 
+                      : currentView === "analytics" 
+                      ? "Analytics" 
+                      : "Admin Panel"}
+                  </h1>
+                  <p className="text-muted-foreground text-sm mt-1">
+                    {currentView === "board"
+                      ? "Manage and organize your tasks"
+                      : currentView === "analytics"
+                      ? "Track your productivity and progress"
+                      : "Monitor all users and their progress"}
+                  </p>
+                </>
+              )}
             </div>
             
             {currentView === "board" && (

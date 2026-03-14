@@ -27,15 +27,9 @@ export function TaskCharts() {
     { name: "Done", value: stats.completed, color: "hsl(var(--chart-2))" },
   ];
 
-  const priorityData = [
-    { name: "Low", value: stats.byPriority.low, color: "hsl(var(--chart-2))" },
-    { name: "Medium", value: stats.byPriority.medium, color: "hsl(var(--chart-3))" },
-    { name: "High", value: stats.byPriority.high, color: "hsl(var(--destructive))" },
-  ];
-
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <Card className="lg:col-span-2">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <Card>
         <CardHeader>
           <CardTitle className="text-foreground">Tasks Completed This Week</CardTitle>
           <CardDescription>Daily task completion over the past 7 days</CardDescription>
@@ -111,40 +105,6 @@ export function TaskCharts() {
                 />
               </PieChart>
             </ResponsiveContainer>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-foreground">Priority Distribution</CardTitle>
-          <CardDescription>Tasks grouped by priority level</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {priorityData.map((item) => (
-              <div key={item.name} className="flex items-center gap-3">
-                <div
-                  className="w-3 h-3 rounded-full"
-                  style={{ backgroundColor: item.color }}
-                />
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-medium text-foreground">{item.name}</span>
-                    <span className="text-sm text-muted-foreground">{item.value}</span>
-                  </div>
-                  <div className="h-2 bg-muted rounded-full overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-500"
-                      style={{
-                        width: `${stats.total > 0 ? (item.value / stats.total) * 100 : 0}%`,
-                        backgroundColor: item.color,
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-            ))}
           </div>
         </CardContent>
       </Card>
