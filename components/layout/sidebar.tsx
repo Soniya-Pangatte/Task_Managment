@@ -23,20 +23,22 @@ export function Sidebar({ currentView, onViewChange }: SidebarProps) {
   ];
 
   return (
-    <aside className="hidden md:flex flex-col w-64 border-r bg-card p-4 gap-2">
+    <aside className="hidden md:flex flex-col w-64 border-r border-sidebar-border/50 bg-sidebar p-4 gap-2">
       <nav className="flex flex-col gap-1">
         {navItems.map((item) => (
           <Button
             key={item.id}
-            variant={currentView === item.id ? "secondary" : "ghost"}
+            variant={currentView === item.id ? "default" : "ghost"}
             className={cn(
-              "w-full justify-start gap-3",
-              currentView === item.id && "bg-primary/10 text-primary hover:bg-primary/15"
+              "w-full justify-start gap-3 rounded-xl transition-all",
+              currentView === item.id 
+                ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-sm font-bold hover:bg-sidebar-primary/90" 
+                : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground font-medium"
             )}
             onClick={() => onViewChange(item.id)}
           >
-            <item.icon className="h-4 w-4" />
-            {item.label}
+            <item.icon className="h-5 w-5" />
+            <span className="text-[15px]">{item.label}</span>
           </Button>
         ))}
       </nav>

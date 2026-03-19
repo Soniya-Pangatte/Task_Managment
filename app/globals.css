@@ -5,74 +5,116 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #E8E2D8;
-  --foreground: #1A1C1D;
-  --card: #E8E2D8;
-  --card-foreground: #1A1C1D;
-  --popover: #E8E2D8;
-  --popover-foreground: #1A1C1D;
-  --primary: #1A1C1D;
-  --primary-foreground: #E8E2D8;
-  --secondary: #BFC6C4;
-  --secondary-foreground: #1A1C1D;
-  --muted: #BFC6C4;
-  --muted-foreground: #5B6574;
-  --accent: #BFC6C4;
-  --accent-foreground: #1A1C1D;
+  --background: #E0E5E9; /* Mist Gray Main Background */
+  --foreground: #004E64; /* Deep Teal Text */
+
+  --card: #FFFFFF; /* White Cards for contrast */
+  --card-foreground: #004E64;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #004E64;
+
+  --primary: #004E64; /* Deep Teal Buttons */
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #CBD5E1; /* Soft Gray Blue for Secondary Elements */
+  --secondary-foreground: #004E64;
+
+  --muted: #D1D9E0; /* Slightly darker than Mist Gray for subdued backgrounds */
+  --muted-foreground: #477587; /* Softened Deep Teal */
+
+  --accent: #D1D9E0; /* Hover states */
+  --accent-foreground: #004E64;
+
   --destructive: #EF4444;
-  --destructive-foreground: #E8E2D8;
-  --border: #BFC6C4;
-  --input: #BFC6C4;
-  --ring: #1A1C1D;
-  --chart-1: #1A1C1D;
-  --chart-2: #5B6574;
-  --chart-3: #8C929C;
-  --chart-4: #434B57;
-  --chart-5: #2E333B;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #BCC8D1; /* Subtle borders */
+  --input: #BCC8D1;
+  --ring: #004E64;
+
+  --chart-1: #004E64;
+  --chart-2: #20768F; /* Lighter Teal */
+  --chart-3: #5AA1B5; /* Even Lighter Teal */
+  --chart-4: #8BC4D2; /* Soft Teal */
+  --chart-5: #BACEDB; /* Very Pale Teal/Gray */
+
   --radius: 0.75rem;
-  --sidebar: #E8E2D8;
-  --sidebar-foreground: #1A1C1D;
-  --sidebar-primary: #1A1C1D;
-  --sidebar-primary-foreground: #E8E2D8;
-  --sidebar-accent: #BFC6C4;
-  --sidebar-accent-foreground: #1A1C1D;
-  --sidebar-border: #BFC6C4;
-  --sidebar-ring: #1A1C1D;
+
+  /* Sidebar uses Deep Teal background, White accents */
+  --sidebar: #004E64; 
+  --sidebar-foreground: #FFFFFF;
+
+  --sidebar-primary: #FFFFFF; /* active tab */
+  --sidebar-primary-foreground: #004E64;
+
+  --sidebar-accent: #20768F; /* Hover state in sidebar */
+  --sidebar-accent-foreground: #FFFFFF;
+
+  --sidebar-border: #003C4D; /* Darker teal for border */
+  --sidebar-ring: #FFFFFF;
 }
 
 .dark {
-  --background: #1A1C1D;
-  --foreground: #F4F4F0;
-  --card: #232527;
-  --card-foreground: #F4F4F0;
-  --popover: #232527;
-  --popover-foreground: #F4F4F0;
-  --primary: #F4F4F0;
-  --primary-foreground: #1A1C1D;
-  --secondary: #3A3E42;
-  --secondary-foreground: #F4F4F0;
-  --muted: #3A3E42;
-  --muted-foreground: #8C929C;
-  --accent: #3A3E42;
-  --accent-foreground: #F4F4F0;
-  --destructive: #7F1D1D;
-  --destructive-foreground: #F4F4F0;
-  --border: #3A3E42;
-  --input: #3A3E42;
-  --ring: #F4F4F0;
-  --chart-1: #F4F4F0;
-  --chart-2: #8C929C;
-  --chart-3: #AAB1BC;
-  --chart-4: #C6CDD7;
-  --chart-5: #E2E4E6;
-  --sidebar: #1A1C1D;
-  --sidebar-foreground: #F4F4F0;
-  --sidebar-primary: #F4F4F0;
-  --sidebar-primary-foreground: #1A1C1D;
-  --sidebar-accent: #3A3E42;
-  --sidebar-accent-foreground: #F4F4F0;
-  --sidebar-border: #3A3E42;
-  --sidebar-ring: #F4F4F0;
+  /* 🌙 DARK (Slate + Lavender UI) retains user's dark theme */
+  --background: #141226;
+  --foreground: #F8FAFC;
+
+  --card: #1E1B3A;
+  --card-foreground: #F8FAFC;
+
+  --popover: #1E1B3A;
+  --popover-foreground: #F8FAFC;
+
+  --primary: #A78BFA;
+  --primary-foreground: #1E1B3A;
+
+  --secondary: #2A2555;
+  --secondary-foreground: #C4B5FD;
+
+  --muted: #2A2555;
+  --muted-foreground: #A1A1AA;
+
+  --accent: #4ADE80;
+  --accent-foreground: #052E16;
+
+  --destructive: #F87171;
+  --destructive-foreground: #1E1B3A;
+
+  --border: #2A2555;
+  --input: #2A2555;
+
+  --ring: #A78BFA;
+
+  --chart-1: #A78BFA;
+  --chart-2: #4ADE80;
+  --chart-3: #FBBF24;
+  --chart-4: #60A5FA;
+  --chart-5: #C084FC;
+
+  --sidebar: #141226;
+  --sidebar-foreground: #F8FAFC;
+  --sidebar-primary: #A78BFA;
+  --sidebar-primary-foreground: #1E1B3A;
+  --sidebar-accent: #1E1B3A;
+  --sidebar-accent-foreground: #F8FAFC;
+  --sidebar-border: #2A2555;
+  --sidebar-ring: #A78BFA;
+}
+
+body {
+  background: var(--background);
+}
+
+.btn-gradient {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 4px 14px rgba(0, 78, 100, 0.2);
+}
+
+.dark .btn-gradient {
+  background: linear-gradient(135deg, #A78BFA, #4ADE80);
+  color: #1E1B3A;
 }
 
 @theme inline {

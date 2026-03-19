@@ -52,7 +52,7 @@ export function Header() {
                 <Button variant="ghost" size="icon" className="relative h-9 w-9 rounded-full">
                   <Avatar className="h-9 w-9">
                     <AvatarImage src={user.avatar} alt={user.name} />
-                    <AvatarFallback className="bg-primary text-primary-foreground">
+                    <AvatarFallback className="btn-gradient font-semibold">
                       {getInitials(user.name)}
                     </AvatarFallback>
                   </Avatar>

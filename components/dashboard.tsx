@@ -44,10 +44,10 @@ export function Dashboard() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
       <Header />
       
-      <div className="flex">
+      <div className="flex flex-1">
         <Sidebar currentView={currentView} onViewChange={setCurrentView} />
         
         <main className="flex-1 p-4 md:p-6 pb-20 md:pb-6 overflow-x-hidden">
@@ -74,7 +74,10 @@ export function Dashboard() {
             </div>
             
             {currentView === "board" && (
-              <Button onClick={() => setCreateDialogOpen(true)} className="gap-2">
+              <Button 
+                onClick={() => setCreateDialogOpen(true)} 
+                className="gap-2 rounded-full btn-gradient hover:opacity-90 border-0 font-medium shadow-md transition-all px-6"
+              >
                 <Plus className="h-4 w-4" />
                 <span className="hidden sm:inline">Add Task</span>
               </Button>

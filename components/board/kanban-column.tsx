@@ -22,8 +22,8 @@ interface KanbanColumnProps {
 }
 
 const statusColors: Record<TaskStatus, string> = {
-  todo: "bg-muted text-muted-foreground",
-  "in-progress": "bg-chart-1/20 text-chart-1",
+  todo: "bg-primary/15 text-primary",
+  "in-progress": "bg-accent/15 text-accent",
   review: "bg-chart-3/20 text-chart-3",
   done: "bg-chart-2/20 text-chart-2",
 };
@@ -39,26 +39,29 @@ export function KanbanColumn({
   onDragOver,
   onDrop,
   isDropTarget,
+  onDragEnter,
 }: KanbanColumnProps) {
   return (
     <div
       className={cn(
-        "flex flex-col bg-muted/30 rounded-xl p-4 flex-1 transition-all duration-200",
-        isDropTarget && "ring-2 ring-primary ring-offset-2 ring-offset-background"
+        "flex flex-col bg-card rounded-[2rem] p-5 flex-1 transition-all duration-200 border-0 shadow-sm",
+        isDropTarget && "ring-2 ring-primary ring-offset-2 ring-offset-background bg-card/80"
       )}
-      onDragOver={onDragOver}      onDragEnter={() => onDragEnter(status)}      onDrop={(e) => onDrop(e, status)}
+      onDragOver={onDragOver}
+      onDragEnter={() => onDragEnter(status)}
+      onDrop={(e) => onDrop(e, status)}
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <h3 className="font-semibold text-foreground">{title}</h3>
-          <Badge variant="secondary" className={cn("text-xs", statusColors[status])}>
+          <h3 className="font-bold text-foreground text-[17px]">{title}</h3>
+          <Badge variant="secondary" className={cn("text-xs rounded-full border-0 font-bold px-2 py-0.5", statusColors[status])}>
             {tasks.length}
           </Badge>
         </div>
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 w-7 p-0"
+          className="h-8 w-8 p-0 rounded-full"
           onClick={() => onAddTask(status)}
         >
           <Plus className="h-4 w-4" />
@@ -66,7 +69,7 @@ export function KanbanColumn({
         </Button>
       </div>
       
-      <div className="flex flex-col gap-3 flex-1 min-h-[200px]">
+      <div className="flex flex-col gap-3 flex-1 min-h-[250px]">
         {tasks.map((task) => (
           <div
             key={task.id}
@@ -82,7 +85,7 @@ export function KanbanColumn({
         ))}
         
         {tasks.length === 0 && (
-          <div className="flex-1 flex items-center justify-center text-muted-foreground text-sm border-2 border-dashed border-muted rounded-lg">
+          <div className="flex-1 flex items-center justify-center text-primary/60 font-medium text-sm border-2 border-dashed border-primary/20 rounded-2xl transition-all">
             Drop tasks here
           </div>
         )}
